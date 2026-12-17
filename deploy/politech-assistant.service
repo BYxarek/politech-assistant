@@ -1,0 +1,24 @@
+[Unit]
+Description=Politech_assistant Telegram bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=politech-assistant
+StateDirectoryMode=0700
+WorkingDirectory=/opt/politech-assistant
+EnvironmentFile=/etc/politech-assistant/bot.env
+ExecStart=/opt/politech-assistant/.venv/bin/python -B -u main.py
+Restart=always
+RestartSec=5s
+TimeoutStopSec=15s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
